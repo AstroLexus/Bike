@@ -13,10 +13,10 @@ namespace Bike
     using System.Data.Entity;
     using System.Data.Entity.Infrastructure;
     
-    public partial class VeloDriveEntities : DbContext
+    public partial class StroymaterialyEntities : DbContext
     {
-        public VeloDriveEntities()
-            : base("name=VeloDriveEntities")
+        public StroymaterialyEntities()
+            : base("name=StroymaterialyEntities")
         {
         }
     
