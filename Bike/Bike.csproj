@@ -79,6 +79,11 @@
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\LookupItem.cs" />
+    <Compile Include="Models\OrderItem.cs" />
+    <Compile Include="Models\OrderLine.cs" />
+    <Compile Include="Models\ProductItem.cs" />
+    <Compile Include="Models\Session.cs" />
+    <Compile Include="Models\User.cs" />
     <Compile Include="OrderItem.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
