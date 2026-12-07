@@ -8,6 +8,6 @@ namespace Bike.Data
 {
     internal class Core
     {
-        public static VeloDriveEntities Context = new VeloDriveEntities();
+        public static StroymaterialyEntities Context = new StroymaterialyEntities();
     }
 }

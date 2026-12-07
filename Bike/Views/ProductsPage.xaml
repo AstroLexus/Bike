@@ -44,8 +44,8 @@
                 <ComboBox x:Name="FilterComboBox" Width="160" Padding="4" SelectedIndex="0"
                       SelectionChanged="FilterComboBox_SelectionChanged">
                     <ComboBoxItem Content="Все диапазоны" />
-                    <ComboBoxItem Content="0–11,99%" />
-                    <ComboBoxItem Content="12–18,99%" />
+                    <ComboBoxItem Content="0–11%" />
+                    <ComboBoxItem Content="12–18%" />
                     <ComboBoxItem Content="19% и более" />
                 </ComboBox>
             </StackPanel>
