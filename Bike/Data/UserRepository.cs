@@ -1,5 +1,6 @@
 using System.Linq;
 using VeloDrive.Models;
+using Bike.Data;
 namespace VeloDrive.Data
 {
     public static class UserRepository
