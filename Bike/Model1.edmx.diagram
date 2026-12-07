@@ -4,29 +4,29 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="9b66fc8740e443b0b0a56814fdbfdf4a" Name="Diagram1">
-        <EntityTypeShape EntityType="VeloDriveModel.Category" Width="1.5" PointX="0.75" PointY="2.375" IsExpanded="true" />
-        <EntityTypeShape EntityType="VeloDriveModel.CustomerOrder" Width="1.5" PointX="3" PointY="15" IsExpanded="true" />
-        <EntityTypeShape EntityType="VeloDriveModel.Manufacturer" Width="1.5" PointX="0.75" PointY="5.5" IsExpanded="true" />
-        <EntityTypeShape EntityType="VeloDriveModel.OrderItem" Width="1.5" PointX="5.25" PointY="2.125" IsExpanded="true" />
-        <EntityTypeShape EntityType="VeloDriveModel.OrderStatus" Width="1.5" PointX="0.75" PointY="13.125" IsExpanded="true" />
-        <EntityTypeShape EntityType="VeloDriveModel.PickupPoint" Width="1.5" PointX="0.75" PointY="15.375" IsExpanded="true" />
-        <EntityTypeShape EntityType="VeloDriveModel.Product" Width="1.5" PointX="3" PointY="1" IsExpanded="true" />
-        <EntityTypeShape EntityType="VeloDriveModel.Role" Width="1.5" PointX="1.5" PointY="21.125" IsExpanded="true" />
-        <EntityTypeShape EntityType="VeloDriveModel.Supplier" Width="1.5" PointX="0.75" PointY="7.875" IsExpanded="true" />
-        <EntityTypeShape EntityType="VeloDriveModel.sysdiagrams" Width="1.5" PointX="5.75" PointY="5.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="VeloDriveModel.Unit" Width="1.5" PointX="0.75" PointY="10.25" IsExpanded="true" />
-        <EntityTypeShape EntityType="VeloDriveModel.UserAccount" Width="1.5" PointX="0.75" PointY="17.75" IsExpanded="true" />
-        <AssociationConnector Association="VeloDriveModel.FK_Product_Category" ManuallyRouted="false" />
-        <AssociationConnector Association="VeloDriveModel.FK_CustomerOrder_OrderStatus" ManuallyRouted="false" />
-        <AssociationConnector Association="VeloDriveModel.FK_CustomerOrder_PickupPoint" ManuallyRouted="false" />
-        <AssociationConnector Association="VeloDriveModel.FK_CustomerOrder_UserAccount" ManuallyRouted="false" />
-        <AssociationConnector Association="VeloDriveModel.FK_OrderItem_CustomerOrder" ManuallyRouted="false" />
-        <AssociationConnector Association="VeloDriveModel.FK_Product_Manufacturer" ManuallyRouted="false" />
-        <AssociationConnector Association="VeloDriveModel.FK_OrderItem_Product" ManuallyRouted="false" />
-        <AssociationConnector Association="VeloDriveModel.FK_Product_Supplier" ManuallyRouted="false" />
-        <AssociationConnector Association="VeloDriveModel.FK_Product_Unit" ManuallyRouted="false" />
-        <AssociationConnector Association="VeloDriveModel.FK_UserAccount_Role" ManuallyRouted="false" />
+      <Diagram DiagramId="9de98747490244f998834e71371b939d" Name="Diagram1">
+        <EntityTypeShape EntityType="MirIgrushekModel.Category" Width="1.5" PointX="0.75" PointY="2.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="MirIgrushekModel.CustomerOrder" Width="1.5" PointX="3" PointY="15" IsExpanded="true" />
+        <EntityTypeShape EntityType="MirIgrushekModel.Manufacturer" Width="1.5" PointX="0.75" PointY="5.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="MirIgrushekModel.OrderItem" Width="1.5" PointX="5.25" PointY="2.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="MirIgrushekModel.OrderStatus" Width="1.5" PointX="0.75" PointY="13.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="MirIgrushekModel.PickupPoint" Width="1.5" PointX="0.75" PointY="15.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="MirIgrushekModel.Product" Width="1.5" PointX="3" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="MirIgrushekModel.Role" Width="1.5" PointX="1.5" PointY="21.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="MirIgrushekModel.Supplier" Width="1.5" PointX="0.75" PointY="7.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="MirIgrushekModel.sysdiagrams" Width="1.5" PointX="5.75" PointY="5.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="MirIgrushekModel.Unit" Width="1.5" PointX="0.75" PointY="10.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="MirIgrushekModel.UserAccount" Width="1.5" PointX="0.75" PointY="17.75" IsExpanded="true" />
+        <AssociationConnector Association="MirIgrushekModel.FK_Product_Category" ManuallyRouted="false" />
+        <AssociationConnector Association="MirIgrushekModel.FK_CustomerOrder_OrderStatus" ManuallyRouted="false" />
+        <AssociationConnector Association="MirIgrushekModel.FK_CustomerOrder_PickupPoint" ManuallyRouted="false" />
+        <AssociationConnector Association="MirIgrushekModel.FK_CustomerOrder_UserAccount" ManuallyRouted="false" />
+        <AssociationConnector Association="MirIgrushekModel.FK_OrderItem_CustomerOrder" ManuallyRouted="false" />
+        <AssociationConnector Association="MirIgrushekModel.FK_Product_Manufacturer" ManuallyRouted="false" />
+        <AssociationConnector Association="MirIgrushekModel.FK_OrderItem_Product" ManuallyRouted="false" />
+        <AssociationConnector Association="MirIgrushekModel.FK_Product_Supplier" ManuallyRouted="false" />
+        <AssociationConnector Association="MirIgrushekModel.FK_Product_Unit" ManuallyRouted="false" />
+        <AssociationConnector Association="MirIgrushekModel.FK_UserAccount_Role" ManuallyRouted="false" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

@@ -4,7 +4,7 @@
   <edmx:Runtime>
     <!-- SSDL content -->
     <edmx:StorageModels>
-      <Schema Namespace="Хранилище VeloDriveModel" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+      <Schema Namespace="Хранилище MirIgrushekModel" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
         <EntityType Name="Category">
           <Key>
             <PropertyRef Name="CategoryId" />
@@ -149,9 +149,7 @@
           </ReferentialConstraint>
         </Association>
         <Association Name="FK_OrderItem_CustomerOrder">
-          <End Role="CustomerOrder" Type="Self.CustomerOrder" Multiplicity="1">
-            <OnDelete Action="Cascade" />
-          </End>
+          <End Role="CustomerOrder" Type="Self.CustomerOrder" Multiplicity="1" />
           <End Role="OrderItem" Type="Self.OrderItem" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="CustomerOrder">
@@ -234,7 +232,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <EntityContainer Name="Хранилище VeloDriveModelContainer">
+        <EntityContainer Name="Хранилище MirIgrushekModelContainer">
           <EntitySet Name="Category" EntityType="Self.Category" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CustomerOrder" EntityType="Self.CustomerOrder" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Manufacturer" EntityType="Self.Manufacturer" Schema="dbo" store:Type="Tables" />
@@ -292,7 +290,7 @@
     </edmx:StorageModels>
     <!-- CSDL content -->
     <edmx:ConceptualModels>
-      <Schema Namespace="VeloDriveModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+      <Schema Namespace="MirIgrushekModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
         <EntityType Name="Category">
           <Key>
             <PropertyRef Name="CategoryId" />
@@ -469,9 +467,7 @@
           </ReferentialConstraint>
         </Association>
         <Association Name="FK_OrderItem_CustomerOrder">
-          <End Role="CustomerOrder" Type="Self.CustomerOrder" Multiplicity="1">
-            <OnDelete Action="Cascade" />
-          </End>
+          <End Role="CustomerOrder" Type="Self.CustomerOrder" Multiplicity="1" />
           <End Role="OrderItem" Type="Self.OrderItem" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="CustomerOrder">
@@ -542,7 +538,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <EntityContainer Name="VeloDriveEntities" annotation:LazyLoadingEnabled="true">
+        <EntityContainer Name="MirIgrushekEntities" annotation:LazyLoadingEnabled="true">
           <EntitySet Name="Category" EntityType="Self.Category" />
           <EntitySet Name="CustomerOrder" EntityType="Self.CustomerOrder" />
           <EntitySet Name="Manufacturer" EntityType="Self.Manufacturer" />
@@ -601,9 +597,9 @@
     <!-- C-S mapping content -->
     <edmx:Mappings>
       <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
-        <EntityContainerMapping StorageEntityContainer="Хранилище VeloDriveModelContainer" CdmEntityContainer="VeloDriveEntities">
+        <EntityContainerMapping StorageEntityContainer="Хранилище MirIgrushekModelContainer" CdmEntityContainer="MirIgrushekEntities">
           <EntitySetMapping Name="Category">
-            <EntityTypeMapping TypeName="VeloDriveModel.Category">
+            <EntityTypeMapping TypeName="MirIgrushekModel.Category">
               <MappingFragment StoreEntitySet="Category">
                 <ScalarProperty Name="CategoryId" ColumnName="CategoryId" />
                 <ScalarProperty Name="CategoryName" ColumnName="CategoryName" />
@@ -611,7 +607,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="CustomerOrder">
-            <EntityTypeMapping TypeName="VeloDriveModel.CustomerOrder">
+            <EntityTypeMapping TypeName="MirIgrushekModel.CustomerOrder">
               <MappingFragment StoreEntitySet="CustomerOrder">
                 <ScalarProperty Name="CustomerOrderId" ColumnName="CustomerOrderId" />
                 <ScalarProperty Name="OrderDate" ColumnName="OrderDate" />
@@ -624,7 +620,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="Manufacturer">
-            <EntityTypeMapping TypeName="VeloDriveModel.Manufacturer">
+            <EntityTypeMapping TypeName="MirIgrushekModel.Manufacturer">
               <MappingFragment StoreEntitySet="Manufacturer">
                 <ScalarProperty Name="ManufacturerId" ColumnName="ManufacturerId" />
                 <ScalarProperty Name="ManufacturerName" ColumnName="ManufacturerName" />
@@ -632,7 +628,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="OrderItem">
-            <EntityTypeMapping TypeName="VeloDriveModel.OrderItem">
+            <EntityTypeMapping TypeName="MirIgrushekModel.OrderItem">
               <MappingFragment StoreEntitySet="OrderItem">
                 <ScalarProperty Name="OrderItemId" ColumnName="OrderItemId" />
                 <ScalarProperty Name="CustomerOrderId" ColumnName="CustomerOrderId" />
@@ -642,7 +638,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="OrderStatus">
-            <EntityTypeMapping TypeName="VeloDriveModel.OrderStatus">
+            <EntityTypeMapping TypeName="MirIgrushekModel.OrderStatus">
               <MappingFragment StoreEntitySet="OrderStatus">
                 <ScalarProperty Name="OrderStatusId" ColumnName="OrderStatusId" />
                 <ScalarProperty Name="OrderStatusName" ColumnName="OrderStatusName" />
@@ -650,7 +646,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="PickupPoint">
-            <EntityTypeMapping TypeName="VeloDriveModel.PickupPoint">
+            <EntityTypeMapping TypeName="MirIgrushekModel.PickupPoint">
               <MappingFragment StoreEntitySet="PickupPoint">
                 <ScalarProperty Name="PickupPointId" ColumnName="PickupPointId" />
                 <ScalarProperty Name="Address" ColumnName="Address" />
@@ -658,7 +654,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="Product">
-            <EntityTypeMapping TypeName="VeloDriveModel.Product">
+            <EntityTypeMapping TypeName="MirIgrushekModel.Product">
               <MappingFragment StoreEntitySet="Product">
                 <ScalarProperty Name="ProductId" ColumnName="ProductId" />
                 <ScalarProperty Name="Article" ColumnName="Article" />
@@ -676,7 +672,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="Role">
-            <EntityTypeMapping TypeName="VeloDriveModel.Role">
+            <EntityTypeMapping TypeName="MirIgrushekModel.Role">
               <MappingFragment StoreEntitySet="Role">
                 <ScalarProperty Name="RoleId" ColumnName="RoleId" />
                 <ScalarProperty Name="RoleName" ColumnName="RoleName" />
@@ -684,7 +680,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="Supplier">
-            <EntityTypeMapping TypeName="VeloDriveModel.Supplier">
+            <EntityTypeMapping TypeName="MirIgrushekModel.Supplier">
               <MappingFragment StoreEntitySet="Supplier">
                 <ScalarProperty Name="SupplierId" ColumnName="SupplierId" />
                 <ScalarProperty Name="SupplierName" ColumnName="SupplierName" />
@@ -692,7 +688,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="sysdiagrams">
-            <EntityTypeMapping TypeName="VeloDriveModel.sysdiagrams">
+            <EntityTypeMapping TypeName="MirIgrushekModel.sysdiagrams">
               <MappingFragment StoreEntitySet="sysdiagrams">
                 <ScalarProperty Name="name" ColumnName="name" />
                 <ScalarProperty Name="principal_id" ColumnName="principal_id" />
@@ -703,7 +699,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="Unit">
-            <EntityTypeMapping TypeName="VeloDriveModel.Unit">
+            <EntityTypeMapping TypeName="MirIgrushekModel.Unit">
               <MappingFragment StoreEntitySet="Unit">
                 <ScalarProperty Name="UnitId" ColumnName="UnitId" />
                 <ScalarProperty Name="UnitName" ColumnName="UnitName" />
@@ -711,7 +707,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="UserAccount">
-            <EntityTypeMapping TypeName="VeloDriveModel.UserAccount">
+            <EntityTypeMapping TypeName="MirIgrushekModel.UserAccount">
               <MappingFragment StoreEntitySet="UserAccount">
                 <ScalarProperty Name="UserAccountId" ColumnName="UserAccountId" />
                 <ScalarProperty Name="RoleId" ColumnName="RoleId" />
