@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Bike"
         mc:Ignorable="d"
-            Title="ВелосипедДрайв"
+            Title="МирИгрушек"
          Icon="/Images/icon.ico"
     Height="720" Width="1100" MinHeight="520" MinWidth="860"
     WindowStartupLocation="CenterScreen"
@@ -27,16 +27,16 @@
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
 
-                <Image Grid.Column="0" x:Name="LogoImage" Source="/Images/Logo.png"
+                <Image Grid.Column="0" x:Name="LogoImage" Source="/Images/Logo.jpg"
                    Height="52" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" />
 
                 <Button Grid.Column="1" x:Name="BackButton" Content="Назад" Margin="16,0,0,0"
                     Style="{StaticResource AccentButton}" Click="BackButton_Click" />
 
-                <TextBlock Grid.Column="2" x:Name="HeaderTitleText" Foreground="White" FontSize="20"
+                <TextBlock Grid.Column="2" x:Name="HeaderTitleText" Foreground="{StaticResource PrimaryTextBrush}" FontSize="20"
                        FontWeight="Bold" VerticalAlignment="Center" Margin="16,0" TextTrimming="CharacterEllipsis" />
 
-                <TextBlock Grid.Column="3" x:Name="UserNameText" Foreground="White" FontSize="15"
+                <TextBlock Grid.Column="3" x:Name="UserNameText" Foreground="{StaticResource PrimaryTextBrush}" FontSize="15"
                        FontWeight="SemiBold" VerticalAlignment="Center" Margin="8,0" />
 
                 <Button Grid.Column="4" x:Name="LogoutButton" Content="Выйти"

@@ -7,9 +7,10 @@
 
         <!-- Цвета из руководства по стилю (Прил. 3) -->
         <SolidColorBrush x:Key="MainBackgroundBrush" Color="#FFFFFF" />
-        <SolidColorBrush x:Key="SecondaryBrush" Color="#6A5ACD" />
-        <SolidColorBrush x:Key="AccentBrush" Color="#4B0082" />
-        <SolidColorBrush x:Key="HighDiscountBrush" Color="#483D8B" />
+        <SolidColorBrush x:Key="PrimaryTextBrush" Color="#4B372A" />
+        <SolidColorBrush x:Key="SecondaryBrush" Color="#F5DEB3" />
+        <SolidColorBrush x:Key="AccentBrush" Color="#DEB887" />
+        <SolidColorBrush x:Key="HighDiscountBrush" Color="#FFDEAD" />
         <SolidColorBrush x:Key="OutOfStockBrush" Color="#D3D3D3" />
 
         <!-- Неявные стили Window не действуют на производные классы, поэтому стиль ключевой -->
@@ -22,7 +23,7 @@
         <!-- Кнопка целевого действия (акцентный цвет) -->
         <Style x:Key="AccentButton" TargetType="Button">
             <Setter Property="Background" Value="{StaticResource AccentBrush}" />
-            <Setter Property="Foreground" Value="White" />
+            <Setter Property="Foreground" Value="{StaticResource PrimaryTextBrush}" />
             <Setter Property="FontFamily" Value="Arial" />
             <Setter Property="Padding" Value="14,6" />
             <Setter Property="Margin" Value="4" />
@@ -33,7 +34,7 @@
         <!-- Вспомогательная кнопка (дополнительный цвет) -->
         <Style x:Key="SecondaryButton" TargetType="Button">
             <Setter Property="Background" Value="{StaticResource SecondaryBrush}" />
-            <Setter Property="Foreground" Value="White" />
+            <Setter Property="Foreground" Value="{StaticResource PrimaryTextBrush}" />
             <Setter Property="FontFamily" Value="Arial" />
             <Setter Property="Padding" Value="14,6" />
             <Setter Property="Margin" Value="4" />

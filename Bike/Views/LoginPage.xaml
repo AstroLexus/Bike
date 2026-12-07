@@ -12,7 +12,7 @@
             BorderBrush="{StaticResource SecondaryBrush}" BorderThickness="2" Padding="24" CornerRadius="6">
             <StackPanel>
                 <TextBlock Text="Авторизация" FontSize="22" FontWeight="Bold"
-                       Foreground="{StaticResource AccentBrush}" HorizontalAlignment="Center" />
+                       Foreground="{StaticResource PrimaryTextBrush}" HorizontalAlignment="Center" />
 
                 <TextBlock Text="Логин" Style="{StaticResource FieldLabel}" />
                 <TextBox x:Name="LoginTextBox" Padding="6" />

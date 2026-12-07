@@ -65,6 +65,6 @@
 
         <TextBlock Grid.Row="1" x:Name="EmptyText" Text="Заказов пока нет."
                HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="16"
-               Foreground="{StaticResource SecondaryBrush}" Visibility="Collapsed" />
+               Foreground="{StaticResource PrimaryTextBrush}" Visibility="Collapsed" />
     </Grid>
 </Page>
