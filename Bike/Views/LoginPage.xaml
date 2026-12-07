@@ -6,9 +6,25 @@
       xmlns:local="clr-namespace:Bike.Views"
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
-      Title="LoginPage">
-
+       Title="Вход в систему">
     <Grid>
-        
+        <Border Width="380" VerticalAlignment="Center" HorizontalAlignment="Center"
+            BorderBrush="{StaticResource SecondaryBrush}" BorderThickness="2" Padding="24" CornerRadius="6">
+            <StackPanel>
+                <TextBlock Text="Авторизация" FontSize="22" FontWeight="Bold"
+                       Foreground="{StaticResource AccentBrush}" HorizontalAlignment="Center" />
+
+                <TextBlock Text="Логин" Style="{StaticResource FieldLabel}" />
+                <TextBox x:Name="LoginTextBox" Padding="6" />
+
+                <TextBlock Text="Пароль" Style="{StaticResource FieldLabel}" />
+                <PasswordBox x:Name="PasswordBox" Padding="6" />
+
+                <Button x:Name="LoginButton" Content="Войти" IsDefault="True" Margin="0,18,0,6"
+                    Style="{StaticResource AccentButton}" Click="LoginButton_Click" />
+                <Button x:Name="GuestButton" Content="Войти как гость"
+                    Style="{StaticResource SecondaryButton}" Click="GuestButton_Click" />
+            </StackPanel>
+        </Border>
     </Grid>
 </Page>

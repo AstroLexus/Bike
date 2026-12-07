@@ -5,8 +5,45 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Bike"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+            Title="ВелосипедДрайв"
+         Icon="/Images/icon.ico"
+    Height="720" Width="1100" MinHeight="520" MinWidth="860"
+    WindowStartupLocation="CenterScreen"
+    Style="{StaticResource AppWindow}">
     <Grid>
-        
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Шапка: логотип, заголовок страницы, ФИО пользователя (правый верхний угол) -->
+        <Border Grid.Row="0" Background="{StaticResource SecondaryBrush}" Padding="10,6">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <Image Grid.Column="0" x:Name="LogoImage" Source="/Images/Logo.png"
+                   Height="52" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" />
+
+                <Button Grid.Column="1" x:Name="BackButton" Content="Назад" Margin="16,0,0,0"
+                    Style="{StaticResource AccentButton}" Click="BackButton_Click" />
+
+                <TextBlock Grid.Column="2" x:Name="HeaderTitleText" Foreground="White" FontSize="20"
+                       FontWeight="Bold" VerticalAlignment="Center" Margin="16,0" TextTrimming="CharacterEllipsis" />
+
+                <TextBlock Grid.Column="3" x:Name="UserNameText" Foreground="White" FontSize="15"
+                       FontWeight="SemiBold" VerticalAlignment="Center" Margin="8,0" />
+
+                <Button Grid.Column="4" x:Name="LogoutButton" Content="Выйти"
+                    Style="{StaticResource AccentButton}" Click="LogoutButton_Click" />
+            </Grid>
+        </Border>
+
+        <Frame Grid.Row="1" x:Name="MainFrame" NavigationUIVisibility="Hidden" />
     </Grid>
 </Window>

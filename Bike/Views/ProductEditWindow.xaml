@@ -5,8 +5,100 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Bike.Views"
         mc:Ignorable="d"
-        Title="ProductEditWindow" Height="450" Width="800">
-    <Grid>
-        
+         Icon="/Images/icon.ico"
+            Style="{StaticResource AppWindow}"
+    Closed="Window_Closed">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="20" />
+                    <ColumnDefinition Width="260" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0">
+                    <StackPanel x:Name="IdPanel">
+                        <TextBlock Text="ID товара" Style="{StaticResource FieldLabel}" />
+                        <TextBox x:Name="IdTextBox" IsReadOnly="True" Padding="4" Background="#EEEEEE" />
+                    </StackPanel>
+
+                    <TextBlock Text="Артикул *" Style="{StaticResource FieldLabel}" />
+                    <TextBox x:Name="ArticleTextBox" Padding="4" MaxLength="20" />
+
+                    <TextBlock Text="Наименование товара *" Style="{StaticResource FieldLabel}" />
+                    <TextBox x:Name="NameTextBox" Padding="4" MaxLength="250" />
+
+                    <TextBlock Text="Категория товара *" Style="{StaticResource FieldLabel}" />
+                    <ComboBox x:Name="CategoryComboBox" Padding="4" DisplayMemberPath="Name" />
+
+                    <TextBlock Text="Описание товара" Style="{StaticResource FieldLabel}" />
+                    <TextBox x:Name="DescriptionTextBox" Padding="4" Height="90" TextWrapping="Wrap"
+                         AcceptsReturn="True" VerticalScrollBarVisibility="Auto" />
+
+                    <TextBlock Text="Производитель *" Style="{StaticResource FieldLabel}" />
+                    <TextBox x:Name="ManufacturerTextBox" Padding="4" MaxLength="100" />
+
+                    <TextBlock Text="Поставщик *" Style="{StaticResource FieldLabel}" />
+                    <ComboBox x:Name="SupplierComboBox" Padding="4" DisplayMemberPath="Name" />
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="12" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Цена, руб. * (можно с копейками)" Style="{StaticResource FieldLabel}" />
+                            <TextBox x:Name="PriceTextBox" Padding="4" ToolTip="Неотрицательное число, не более двух знаков после запятой" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Единица измерения *" Style="{StaticResource FieldLabel}" />
+                            <TextBox x:Name="UnitTextBox" Padding="4" MaxLength="20" />
+                        </StackPanel>
+                    </Grid>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="12" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Количество на складе *" Style="{StaticResource FieldLabel}" />
+                            <TextBox x:Name="StockTextBox" Padding="4" PreviewTextInput="DigitsOnly_PreviewTextInput"
+                                 ToolTip="Целое число, не меньше 0" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Действующая скидка, % *" Style="{StaticResource FieldLabel}" />
+                            <TextBox x:Name="DiscountTextBox" Padding="4" PreviewTextInput="DigitsOnly_PreviewTextInput"
+                                 ToolTip="Целое число от 0 до 100" />
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2">
+                    <TextBlock Text="Фото товара" Style="{StaticResource FieldLabel}" />
+                    <Border BorderBrush="{StaticResource SecondaryBrush}" BorderThickness="2" Height="200" Width="260">
+                        <Image x:Name="PhotoImage" Stretch="Uniform" />
+                    </Border>
+                    <TextBlock Text="Размер не более 300×200 пикселей (большие изображения уменьшаются автоматически)"
+                           TextWrapping="Wrap" FontSize="12" Margin="0,6,0,0" />
+                    <Button Content="Выбрать изображение…" Style="{StaticResource SecondaryButton}"
+                        Margin="0,10,0,0" Click="ChoosePhotoButton_Click" />
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+            <Button Content="Сохранить" Style="{StaticResource AccentButton}" Width="130" IsDefault="True"
+                Click="SaveButton_Click" />
+            <Button Content="Отмена" Style="{StaticResource SecondaryButton}" Width="110" IsCancel="True" />
+        </StackPanel>
     </Grid>
 </Window>

@@ -6,9 +6,128 @@
       xmlns:local="clr-namespace:Bike.Views"
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
-      Title="ProductsPage">
+      
+       Title="Список товаров"
+  JournalEntry.KeepAlive="True"
+  Loaded="Page_Loaded">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
 
-    <Grid>
-        
+        <!-- Панель управления; поиск, сортировка и фильтр видны только менеджеру и администратору -->
+        <WrapPanel Grid.Row="0" Margin="0,0,0,8" VerticalAlignment="Center">
+            <StackPanel x:Name="SearchPanel" Orientation="Horizontal" Margin="0,0,12,0">
+                <TextBlock Text="Поиск:" VerticalAlignment="Center" Margin="0,0,6,0" />
+                <TextBox x:Name="SearchTextBox" Width="260" Padding="4" VerticalAlignment="Center"
+                     ToolTip="Поиск по названию, категории, описанию, производителю, поставщику, артикулу"
+                     TextChanged="SearchTextBox_TextChanged" />
+            </StackPanel>
+
+            <StackPanel x:Name="SortPanel" Orientation="Horizontal" Margin="0,0,12,0">
+                <TextBlock Text="Сортировка:" VerticalAlignment="Center" Margin="0,0,6,0" />
+                <ComboBox x:Name="SortComboBox" Width="230" Padding="4" SelectedIndex="0"
+                      SelectionChanged="SortComboBox_SelectionChanged">
+                    <ComboBoxItem Content="Без сортировки" />
+                    <ComboBoxItem Content="Количество на складе ↑" />
+                    <ComboBoxItem Content="Количество на складе ↓" />
+                    <ComboBoxItem Content="Цена ↑" />
+                    <ComboBoxItem Content="Цена ↓" />
+                    <ComboBoxItem Content="Действующая скидка ↑" />
+                    <ComboBoxItem Content="Действующая скидка ↓" />
+                </ComboBox>
+            </StackPanel>
+
+            <StackPanel x:Name="FilterPanel" Orientation="Horizontal" Margin="0,0,12,0">
+                <TextBlock Text="Скидка:" VerticalAlignment="Center" Margin="0,0,6,0" />
+                <ComboBox x:Name="FilterComboBox" Width="160" Padding="4" SelectedIndex="0"
+                      SelectionChanged="FilterComboBox_SelectionChanged">
+                    <ComboBoxItem Content="Все диапазоны" />
+                    <ComboBoxItem Content="0–11,99%" />
+                    <ComboBoxItem Content="12–18,99%" />
+                    <ComboBoxItem Content="19% и более" />
+                </ComboBox>
+            </StackPanel>
+
+            <Button x:Name="AddProductButton" Content="Добавить товар" Style="{StaticResource AccentButton}"
+                Click="AddProductButton_Click" />
+            <Button x:Name="DeleteProductButton" Content="Удалить товар" Style="{StaticResource SecondaryButton}"
+                Click="DeleteProductButton_Click" />
+            <Button x:Name="OrdersButton" Content="Заказы" Style="{StaticResource AccentButton}"
+                Click="OrdersButton_Click" />
+        </WrapPanel>
+
+        <ListBox Grid.Row="1" x:Name="ProductsListBox" HorizontalContentAlignment="Stretch"
+             ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+             MouseDoubleClick="ProductsListBox_MouseDoubleClick">
+            <ListBox.ItemContainerStyle>
+                <Style TargetType="ListBoxItem">
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                    <Setter Property="Margin" Value="0,0,0,6" />
+                    <Setter Property="Padding" Value="0" />
+                </Style>
+            </ListBox.ItemContainerStyle>
+
+            <!-- Карточка товара по макету: фото | описание | скидка -->
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Border BorderBrush="Black" BorderThickness="1" Background="{Binding RowBrush}">
+                        <Grid MinHeight="140">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="190" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="130" />
+                            </Grid.ColumnDefinitions>
+
+                            <Border Grid.Column="0" BorderBrush="Black" BorderThickness="0,0,1,0">
+                                <Image Source="{Binding Photo}" Width="170" Height="120" Stretch="Uniform"
+                                   Margin="8" />
+                            </Border>
+
+                            <StackPanel Grid.Column="1" Margin="12,8">
+                                <TextBlock Text="{Binding Title}" FontWeight="Bold" FontSize="15" TextWrapping="Wrap" />
+                                <TextBlock Text="{Binding DescriptionLine}" TextWrapping="Wrap" />
+                                <TextBlock Text="{Binding ManufacturerLine}" />
+                                <TextBlock Text="{Binding SupplierLine}" />
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="Цена: " />
+                                    <!-- Старая цена: перечёркнута, красная; видна только при скидке -->
+                                    <TextBlock Text="{Binding OldPriceText}" Foreground="Red"
+                                           TextDecorations="Strikethrough" Margin="0,0,8,0">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Visibility" Value="Collapsed" />
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding HasDiscount}" Value="True">
+                                                        <Setter Property="Visibility" Value="Visible" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                    <TextBlock Text="{Binding FinalPriceText}" Foreground="Black" />
+                                </StackPanel>
+                                <TextBlock Text="{Binding UnitLine}" />
+                                <TextBlock Text="{Binding StockLine}" />
+                            </StackPanel>
+
+                            <Border Grid.Column="2" BorderBrush="Black" BorderThickness="1,0,0,0">
+                                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                                    <TextBlock Text="Действующая скидка" TextAlignment="Center" TextWrapping="Wrap"
+                                           Margin="6,0" />
+                                    <TextBlock Text="{Binding DiscountText}" FontSize="24" FontWeight="Bold"
+                                           HorizontalAlignment="Center" />
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <TextBlock Grid.Row="1" x:Name="EmptyText" Text="Товары не найдены. Измените условия поиска или фильтра."
+               HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="16"
+               Foreground="{StaticResource SecondaryBrush}" Visibility="Collapsed" />
     </Grid>
 </Page>

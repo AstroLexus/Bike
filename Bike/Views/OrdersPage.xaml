@@ -6,9 +6,65 @@
       xmlns:local="clr-namespace:Bike.Views"
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
-      Title="OrdersPage">
+        Title="Заказы"
+  Loaded="Page_Loaded">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
 
-    <Grid>
-        
+        <WrapPanel Grid.Row="0" Margin="0,0,0,8">
+            <Button x:Name="AddOrderButton" Content="Добавить заказ" Style="{StaticResource AccentButton}"
+                Click="AddOrderButton_Click" />
+            <Button x:Name="DeleteOrderButton" Content="Удалить заказ" Style="{StaticResource SecondaryButton}"
+                Click="DeleteOrderButton_Click" />
+        </WrapPanel>
+
+        <ListBox Grid.Row="1" x:Name="OrdersListBox" HorizontalContentAlignment="Stretch"
+             ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+             MouseDoubleClick="OrdersListBox_MouseDoubleClick">
+            <ListBox.ItemContainerStyle>
+                <Style TargetType="ListBoxItem">
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                    <Setter Property="Margin" Value="0,0,0,6" />
+                    <Setter Property="Padding" Value="0" />
+                </Style>
+            </ListBox.ItemContainerStyle>
+
+            <!-- Карточка заказа по макету: слева состав, статус, адрес, дата заказа; справа дата доставки -->
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Border BorderBrush="Black" BorderThickness="1" Background="White">
+                        <Grid MinHeight="100">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="200" />
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0" Margin="12,8">
+                                <TextBlock Text="{Binding CompositionLine}" FontWeight="Bold" FontSize="15"
+                                       TextWrapping="Wrap" />
+                                <TextBlock Text="{Binding StatusLine}" />
+                                <TextBlock Text="{Binding AddressLine}" TextWrapping="Wrap" />
+                                <TextBlock Text="{Binding OrderDateLine}" />
+                            </StackPanel>
+
+                            <Border Grid.Column="1" BorderBrush="Black" BorderThickness="1,0,0,0">
+                                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                                    <TextBlock Text="Дата доставки" TextAlignment="Center" />
+                                    <TextBlock Text="{Binding DeliveryDateText}" FontSize="20" FontWeight="Bold"
+                                           HorizontalAlignment="Center" />
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <TextBlock Grid.Row="1" x:Name="EmptyText" Text="Заказов пока нет."
+               HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="16"
+               Foreground="{StaticResource SecondaryBrush}" Visibility="Collapsed" />
     </Grid>
 </Page>

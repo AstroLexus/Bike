@@ -19,7 +19,13 @@ namespace VeloDrive.Services
 
         private static string ImagesDirectory
         {
-            get { return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, ImagesFolderName); }
+            get
+            {
+                return Path.Combine(
+                    AppDomain.CurrentDomain.BaseDirectory,
+                    "Images"
+                );
+            }
         }
 
         /// <summary>

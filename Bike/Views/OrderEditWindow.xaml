@@ -5,8 +5,55 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Bike.Views"
         mc:Ignorable="d"
-        Title="OrderEditWindow" Height="450" Width="800">
-    <Grid>
-        
+           Title="Заказ"
+    Width="620" Height="640" MinWidth="560" MinHeight="580"
+    WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+     Icon="/Images/icon.ico"
+    Style="{StaticResource AppWindow}"
+    Closed="Window_Closed">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <StackPanel x:Name="IdPanel">
+                    <TextBlock Text="Номер заказа" Style="{StaticResource FieldLabel}" />
+                    <TextBox x:Name="IdTextBox" IsReadOnly="True" Padding="4" Background="#EEEEEE" />
+                </StackPanel>
+
+                <TextBlock Text="Артикул заказа * (артикул, количество, артикул, количество)" Style="{StaticResource FieldLabel}" />
+                <TextBox x:Name="CompositionTextBox" Padding="4" TextWrapping="Wrap" Height="60" AcceptsReturn="False"
+                     ToolTip="Например: A112T4, 2, G843H5, 1" />
+
+                <TextBlock Text="Статус заказа *" Style="{StaticResource FieldLabel}" />
+                <ComboBox x:Name="StatusComboBox" Padding="4" DisplayMemberPath="Name" />
+
+                <TextBlock Text="Адрес пункта выдачи *" Style="{StaticResource FieldLabel}" />
+                <ComboBox x:Name="PickupPointComboBox" Padding="4" DisplayMemberPath="Name" />
+
+                <TextBlock Text="Клиент *" Style="{StaticResource FieldLabel}" />
+                <ComboBox x:Name="ClientComboBox" Padding="4" DisplayMemberPath="Name" />
+
+                <TextBlock Text="Дата заказа *" Style="{StaticResource FieldLabel}" />
+                <DatePicker x:Name="OrderDatePicker" Padding="4" />
+
+                <TextBlock Text="Дата выдачи *" Style="{StaticResource FieldLabel}" />
+                <DatePicker x:Name="DeliveryDatePicker" Padding="4" />
+
+                <StackPanel x:Name="CodePanel">
+                    <TextBlock Text="Код для получения (назначается автоматически)" Style="{StaticResource FieldLabel}" />
+                    <TextBox x:Name="CodeTextBox" IsReadOnly="True" Padding="4" Background="#EEEEEE" />
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+            <Button Content="Сохранить" Style="{StaticResource AccentButton}" Width="130" IsDefault="True"
+                Click="SaveButton_Click" />
+            <Button Content="Отмена" Style="{StaticResource SecondaryButton}" Width="110" IsCancel="True" />
+        </StackPanel>
     </Grid>
 </Window>
