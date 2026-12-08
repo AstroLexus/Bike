@@ -4,7 +4,7 @@
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProjectGuid>{3C8B63F2-5C83-4E7B-8DB7-62432F0D86B5}</ProjectGuid>
+    <ProjectGuid>{2A39B84C-CAFB-2FE7-857D-5AB23848DD42}</ProjectGuid>
     <OutputType>WinExe</OutputType>
     <RootNamespace>Bike</RootNamespace>
     <AssemblyName>Bike</AssemblyName>
@@ -212,6 +212,7 @@
   </ItemGroup>
   <ItemGroup />
   <ItemGroup>
+    <Content Include="db\schema.sql" />
     <Content Include="Images\1.jpg">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
