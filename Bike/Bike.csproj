@@ -198,6 +198,9 @@
       <Generator>EntityModelCodeGenerator</Generator>
       <LastGenOutput>Model1.Designer.cs</LastGenOutput>
     </EntityDeploy>
+    <None Include="docs\ER_Diagram.pdf" />
+    <None Include="docs\ДиаграммаПрецедентов Калачев.drawio" />
+    <None Include="docs\ДиаграммаПрецедентов Калачев.pdf" />
     <None Include="docs\ТестовыеСценарии Калачев.docx" />
     <None Include="docs\ТестовыеСценарии Калачев.pdf" />
     <None Include="Model1.edmx.diagram">
